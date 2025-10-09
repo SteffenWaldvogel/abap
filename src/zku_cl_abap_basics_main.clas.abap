@@ -1,14 +1,21 @@
-class ZKU_CL_ABAP_BASICS_MAIN definition
-  public
-  final
-  create public .
+CLASS zku_cl_abap_basics_main DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PUBLIC .
 
-public section.
-protected section.
-private section.
+  PUBLIC SECTION.
+
+    INTERFACES if_oo_adt_classrun .
+  PROTECTED SECTION.
+  PRIVATE SECTION.
 ENDCLASS.
 
 
 
-CLASS ZKU_CL_ABAP_BASICS_MAIN IMPLEMENTATION.
+CLASS zku_cl_abap_basics_main IMPLEMENTATION.
+
+
+  METHOD if_oo_adt_classrun~main.
+    out->write( 'elo' ).
+  ENDMETHOD.
 ENDCLASS.
