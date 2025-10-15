@@ -145,5 +145,67 @@ CLASS zku_cl_abap_basics_main IMPLEMENTATION.
 
     out->write( lt_car ).
 
+    DATA lo_car1 TYPE REF TO zku_cl_car.
+    CREATE OBJECT lo_car1.
+
+    DATA lo_car2 LIKE lo_car1.
+    CREATE OBJECT lo_car2.
+
+    lo_car1->set_type(  iv_marke = 'BMW' iv_model = '330 i' ).
+    lo_car1->set_productiondate(  iv_productiondate = '20190922' ).
+    lo_car1->set_horsepower( iv_horsepower = 252 ).
+    lo_car1->set_price( iv_price = 40000 ).
+
+    lo_car2->set_type( iv_marke = 'Mercedes' iv_model = 'CAMG' ).
+    lo_car1->set_productiondate(  iv_productiondate = '20170504' ).
+    lo_car1->set_horsepower( iv_horsepower = 367 ).
+    lo_car1->set_price( iv_price = 55000 ).
+
+*    out->write( lo_car1->display_attributes(  ) ).
+*    out->write( lo_car2->display_attributes(  ) ).
+
+    DATA lt_cars TYPE TABLE OF REF TO zku_cl_car.
+
+    Append lo_car1 to lt_cars.
+    Append lo_car2 to lt_cars.
+
+    loop at lt_cars into data(ls_cars).
+    out->write( ls_cars->display_attributes(  ) ).
+    ENDLOOP.
+
+    data lo_car3 type ref to z_cl_car_constructor.
+    create object lo_car3
+        exporting
+            iv_marke = 'VW'
+            iv_model = 'TDI'
+            iv_productiondate = '19902010'
+            iv_horsepower = 100
+            iv_price = 10000.
+
+            out->write( lo_car3->display_attributes(  ) ).
+    data lo_car4 like lo_car3.
+
+    data lo_truck type ref to z_cl_truck.
+
+    create object lo_car4
+        exporting
+            iv_marke = 'Audi'
+            iv_model = 'A4'
+            iv_productiondate = '20252012'
+            iv_horsepower = 500
+            iv_price = 120000.
+
+     create object lo_truck
+        exporting
+            iv_marke = 'DAF'
+            iv_model = 'XF'
+            iv_productiondate = '20010501'
+            iv_horsepower = 300
+            iv_price = 80000.
+
+     out->write(  lo_car4->z_if_vehicle~play_sound(  ) ).
+     out->write(  lo_truck->z_if_vehicle~play_sound(  ) ).
+
+
   ENDMETHOD.
 ENDCLASS.

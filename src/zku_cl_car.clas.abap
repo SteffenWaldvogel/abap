@@ -45,6 +45,7 @@ CLASS zku_cl_car IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD display_attributes.
+    attributes = |{ 'Marke:' } { mv_marke } { 'Model:' } { mv_model } { 'Production Date:' } { mv_productiondate } { 'Horsepower:' } { mv_horsepower } { 'Price' } { mv_price }|.
   ENDMETHOD.
 
 
